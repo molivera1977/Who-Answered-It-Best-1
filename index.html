@@ -9,9 +9,13 @@
             font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
             background-color: #f0f8ff;
             color: #333;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
+            margin: 0;
+            padding: 0;
+            height: 100vh; /* Full screen height */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Prevent body scrolling */
         }
 
         /* --- HIGHLIGHT STYLE --- */
@@ -19,499 +23,567 @@
             background-color: #ffff00;
             border-radius: 3px;
             box-shadow: 0 0 5px #ffff00;
-            transition: background-color 0.1s;
+        }
+
+        /* --- CONTAINER --- */
+        #app-container {
+            width: 95%;
+            max-width: 900px;
+            height: 95vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
         }
 
         /* --- COVER PAGE --- */
         #landing-page {
             text-align: center;
-            padding-top: 50px;
-            animation: fadeIn 1s;
+            animation: fadeIn 0.5s;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 4px dashed #007bff;
+            width: 100%;
+            max-width: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
         }
 
         .hero-title {
-            font-size: 3.5em;
+            font-size: 3em;
             color: #007bff;
             text-shadow: 2px 2px 0 #ffd700;
-            margin-bottom: 10px;
+            margin: 0 0 5px 0;
         }
 
-        .hero-subtitle {
-            font-size: 1.5em;
-            color: #555;
-            margin-bottom: 40px;
-        }
+        .hero-subtitle { font-size: 1.4em; color: #555; margin-bottom: 20px; }
 
         .rules-card {
-            background: white;
-            border: 3px dashed #28a745;
+            background: #e8f4f8;
+            border: 2px solid #007bff;
             border-radius: 15px;
-            padding: 30px;
-            max-width: 600px;
-            margin: 0 auto 40px auto;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: left;
+            width: 90%;
+            margin-bottom: 25px;
         }
 
         .rules-list {
-            text-align: left;
+            margin: 0;
+            padding: 0;
+            list-style: none;
             font-size: 1.2em;
-            line-height: 1.8;
-            margin-left: 20px;
+            line-height: 1.6;
         }
+        
+        .rules-list li { margin-bottom: 8px; }
 
-        .start-btn {
+        .start-btn, .next-btn {
             background-color: #ffc107;
             color: #333;
-            font-size: 2em;
+            font-size: 1.8em;
             font-weight: bold;
-            padding: 20px 60px;
+            padding: 15px 50px;
             border: none;
             border-radius: 50px;
             cursor: pointer;
             box-shadow: 0 6px 0 #e0a800;
-            transition: transform 0.2s;
+            transition: transform 0.1s;
         }
+        .start-btn:hover, .next-btn:hover { transform: scale(1.05); background-color: #ffcd39; }
+        .start-btn:active, .next-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #e0a800; }
 
-        .start-btn:hover { transform: scale(1.05); background-color: #ffcd39; }
-        .start-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #e0a800; }
-
-        /* --- ACTIVITY PAGE --- */
-        #main-activity {
+        /* --- ACTIVITY CARD (The Slide) --- */
+        #activity-view {
             display: none;
-            opacity: 0;
-            transition: opacity 0.5s;
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
         }
 
-        h1, h2 { text-align: center; color: #2c3e50; }
+        .top-bar {
+            text-align: center;
+            margin-bottom: 10px;
+        }
 
-        .section-header {
+        .section-badge {
             background-color: #ffd700;
-            padding: 10px;
-            border-radius: 10px;
-            margin-top: 40px;
-            margin-bottom: 20px;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.2em;
             border: 2px solid #e6c200;
+            display: inline-block;
+            margin-bottom: 5px;
         }
 
-        .activity-card {
+        .card-content {
             background: white;
             border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px 30px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
             border: 2px solid #ddd;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto; 
         }
 
         .question-box {
             background-color: #e8f4f8;
             padding: 15px;
-            border-left: 5px solid #007bff;
+            border-left: 8px solid #007bff;
             border-radius: 5px;
             margin-bottom: 20px;
             font-weight: bold;
-            font-size: 1.1em;
+            font-size: 1.3em;
             display: flex;
-            align-items: center;
             justify-content: space-between;
-        }
-
-        .text-content {
-            flex-grow: 1;
-            margin-right: 15px;
+            align-items: center;
         }
 
         .option-row {
             display: flex;
             align-items: flex-start;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             padding: 10px;
             background-color: #fafafa;
             border-radius: 8px;
+            border: 1px solid #eee;
         }
 
         .select-container { margin-right: 15px; min-width: 100px; }
-
+        
         select {
             padding: 8px;
             border-radius: 5px;
             border: 2px solid #ccc;
-            font-size: 1em;
+            font-size: 1.1em;
             width: 100%;
             cursor: pointer;
         }
 
-        .option-text-container {
-            flex-grow: 1;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .option-label {
-            font-weight: bold;
-            font-size: 1.2em;
-            color: #007bff;
-            margin-top: 2px; /* Aligns with text */
-        }
-
-        .option-text { line-height: 1.5; flex-grow: 1; }
+        .option-text-container { flex-grow: 1; display: flex; align-items: flex-start; gap: 10px; }
+        .option-label { font-weight: bold; font-size: 1.2em; color: #007bff; margin-top: 2px; min-width: 25px; }
+        .option-text { line-height: 1.4; font-size: 1.1em; flex-grow: 1; }
 
         .speak-btn {
-            background-color: #e2e6ea;
-            border: 1px solid #ced4da;
-            border-radius: 50%;
-            width: 35px;
-            height: 35px;
-            cursor: pointer;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+            background-color: #e2e6ea; border: 2px solid #ced4da; border-radius: 50%;
+            width: 36px; height: 36px; cursor: pointer; font-size: 18px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
         }
         .speak-btn:hover { background-color: #dbeafe; border-color: #007bff; }
 
+        .actions-area {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
         .submit-btn {
-            display: block; width: 100%; padding: 12px;
-            background-color: #28a745; color: white;
-            border: none; border-radius: 8px; font-size: 1.2em;
-            cursor: pointer; margin-top: 20px;
+            flex-grow: 1; padding: 12px; background-color: #28a745; color: white;
+            border: none; border-radius: 10px; font-size: 1.3em; cursor: pointer; font-weight: bold;
         }
         .submit-btn:hover { background-color: #218838; }
 
+        .next-btn {
+            display: none; /* Hidden until correct */
+            background-color: #007bff;
+            box-shadow: 0 6px 0 #0056b3;
+            font-size: 1.3em;
+            padding: 12px 30px;
+        }
+        .next-btn:hover { background-color: #0056b3; }
+        .next-btn:active { box-shadow: 0 2px 0 #0056b3; }
+
         .feedback-box {
-            margin-top: 20px; padding: 15px; border-radius: 8px; display: none;
+            margin-top: 15px; padding: 15px; border-radius: 10px; display: none; font-size: 1.1em;
         }
         .feedback-correct { background-color: #d4edda; border: 2px solid #c3e6cb; color: #155724; }
         .feedback-incorrect { background-color: #f8d7da; border: 2px solid #f5c6cb; color: #721c24; }
-        .explanation-title { font-weight: bold; margin-bottom: 5px; display: block; margin-top: 10px; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
+        /* --- CELEBRATION PAGE --- */
+        #celebration-page {
+            display: none;
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 4px solid #ffd700;
+            max-width: 700px;
         }
+
+        .checklist {
+            text-align: left;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1.3em;
+        }
+        
+        .check-item { margin-bottom: 10px; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
 
+<div id="app-container">
+
     <div id="landing-page">
         <div class="hero-title">Who Answered It Best? 🏆</div>
-        <div class="hero-subtitle">The Game of Deciding Which Answer is Best, Mid, and Worst</div>
+        <div class="hero-subtitle">The Game of Turn, Talk, and Rank!</div>
 
         <div class="rules-card">
-            <h3>📝 How to Play:</h3>
             <ul class="rules-list">
-                <li><strong>Step 1:</strong> Read the question and the three answers (A, B, C).</li>
-                <li><strong>Step 2:</strong> 🗣️ <strong>Turn and Talk</strong> to your partner.</li>
-                <li><strong>Step 3:</strong> Decide which answer is the <strong>Best</strong>, which is <strong>Mid</strong> (Okay), and which is the <strong>Worst</strong>.</li>
-                <li><strong>Step 4:</strong> Click "Submit" to see if you are right!</li>
+                <li>👀 <strong>Step 1:</strong> Read the question and Answers A, B, C.</li>
+                <li>🗣️ <strong>Step 2:</strong> Turn & Talk to your partner.</li>
+                <li>🤔 <strong>Step 3:</strong> Decide which is <strong>Best</strong>, <strong>Mid</strong>, and <strong>Worst</strong>.</li>
+                <li>✅ <strong>Step 4:</strong> Click Submit to check!</li>
             </ul>
         </div>
 
-        <button class="start-btn" onclick="startActivity()">LET'S GO! 🚀</button>
+        <button class="start-btn" onclick="startApp()">LET'S GO! 🚀</button>
     </div>
 
-    <div id="main-activity">
-        <h1>🏆 Who Answered It Best?</h1>
-        <p style="text-align: center;">Click the 🔊 button to hear and follow along!</p>
-
-        <div class="section-header">
-            <h2>Part 1: Class Practice (Let's do this together!)</h2>
+    <div id="activity-view">
+        <div class="top-bar">
+            <div id="section-badge" class="section-badge">Part 1: Class Practice</div>
+            <div style="font-size: 0.9em; color: #666; margin-top: 5px;">Question <span id="q-counter">1</span> of 7</div>
         </div>
-        <div id="demo-container"></div>
 
-        <div class="section-header">
-            <h2>Part 2: Your Turn (Show what you know!)</h2>
-        </div>
-        <div id="student-container"></div>
+        <div class="card-content" id="card-content">
+            </div>
     </div>
 
-    <script>
-        // --- DATA ---
-        const activities = [
-            // Demos
-            {
-                id: "demo1",
-                type: "demo",
-                question: "Why is it important to brush your teeth?",
-                options: [
-                    { id: "A", text: "It is important to brush your teeth to keep them clean. If you don't brush, your breath might smell bad and your teeth will look yellow." },
-                    { id: "B", text: "You should brush your teeth because it removes plaque and prevents cavities. If you leave sugar on your teeth, it eats away at the enamel and causes holes." },
-                    { id: "C", text: "Because you don't want cavities. Also, the dentist will get mad if you don't do it twice a day." }
-                ],
-                correct: { A: "mid", B: "best", C: "worst" },
-                explanation: "<strong>Best (B):</strong> Starts with a turnaround and uses science words (plaque, enamel).<br><strong>Mid (A):</strong> Good turnaround, but only talks about how teeth look, not health.<br><strong>Worst (C):</strong> No turnaround! Starts with 'Because'."
-            },
-            {
-                id: "demo2",
-                type: "demo",
-                question: "In the story 'The Boy Who Cried Wolf,' why did the villagers stop coming to help the boy?",
-                options: [
-                    { id: "A", text: "The villagers stopped coming to help the boy because they didn't believe him anymore. After he lied two times about the wolf, they thought he was tricking them again when the real wolf showed up." },
-                    { id: "B", text: "They got tired of running up the hill. The boy was annoying them by screaming when there was no wolf, so they decided to stay in the village." },
-                    { id: "C", text: "The villagers stopped coming to help the boy because he was a liar. He kept shouting 'Wolf!' just to see them run up the hill for no reason." }
-                ],
-                correct: { A: "best", B: "worst", C: "mid" },
-                explanation: "<strong>Best (A):</strong> Explains clearly that the villagers lost trust.<br><strong>Mid (C):</strong> It's true, but it focuses on the boy, not why the villagers stopped.<br><strong>Worst (B):</strong> Missing the turnaround and the evidence is wrong (they weren't tired, they were tricked)."
-            },
-            // Student Questions
-            {
-                id: "q1",
-                type: "student",
-                question: "Why did the main character, Leo, refuse to cheat on the test?",
-                options: [
-                    { id: "A", text: "Leo refused to cheat on the test because he knew it was dishonest. He remembered his dad saying that 'the truth is always better than an easy A,' so he chose to fail rather than lie." },
-                    { id: "B", text: "He didn't want to get in trouble. He knew that if the teacher caught him, he would have to go to the principal's office and call his parents." },
-                    { id: "C", text: "Leo refused to cheat on the test because he is a good person. He knew that cheating was against the school rules and he didn't want to do the wrong thing." }
-                ],
-                correct: { A: "best", B: "worst", C: "mid" },
-                explanation: "<strong>Best (A):</strong> Great turnaround and uses a specific quote (evidence) from his dad.<br><strong>Mid (C):</strong> Good turnaround, but the evidence is a little vague.<br><strong>Worst (B):</strong> No turnaround. It starts with 'He'."
-            },
-            {
-                id: "q2",
-                type: "student",
-                question: "How do polar bears stay warm in freezing temperatures?",
-                options: [
-                    { id: "A", text: "Polar bears stay warm because they have thick fur and blubber. This protects them from the cold wind and ice." },
-                    { id: "B", text: "Polar bears live in the Arctic where it is very cold. They have white fur that helps them hide in the snow while they hunt for seals." },
-                    { id: "C", text: "Polar bears stay warm in freezing temperatures by using two layers of protection. They have a thick layer of fat called blubber to trap heat, and a greasy top coat of fur that keeps freezing water away from their skin." }
-                ],
-                correct: { A: "mid", B: "worst", C: "best" },
-                explanation: "<strong>Best (C):</strong> Explains exactly HOW the blubber and grease work.<br><strong>Mid (A):</strong> Good answer, but not as detailed as C.<br><strong>Worst (B):</strong> Doesn't answer the question! It talks about hunting, not staying warm."
-            },
-            {
-                id: "q3",
-                type: "student",
-                question: "Why was the Nile River important to ancient Egyptians?",
-                options: [
-                    { id: "A", text: "The Nile River was important because it gave them water and food. Without the river, they could not have lived in the desert." },
-                    { id: "B", text: "The Nile River was important to ancient Egyptians because it flooded every year, leaving behind rich soil called silt. This allowed them to grow crops like wheat and barley in the middle of a desert." },
-                    { id: "C", text: "It was important because of the water. The river helped them travel and they could catch fish in it for dinner." }
-                ],
-                correct: { A: "mid", B: "best", C: "worst" },
-                explanation: "<strong>Best (B):</strong> Uses specific vocabulary like 'silt' and 'barley'.<br><strong>Mid (A):</strong> Correct, but very general.<br><strong>Worst (C):</strong> Starts with 'It' (No turnaround)."
-            },
-            {
-                id: "q4",
-                type: "student",
-                question: "Should schools have a longer recess?",
-                options: [
-                    { id: "A", text: "Schools should have a longer recess because kids need a break. When students run around and get fresh air, they come back to class ready to focus, which helps them get better grades." },
-                    { id: "B", text: "I think recess is fun and we should have more of it. We like to play tag and kickball, and 20 minutes is not enough time to finish a game." },
-                    { id: "C", text: "Schools should have a longer recess because it is healthy. Doctors say that kids need 60 minutes of exercise a day, but right now we only get 20 minutes." }
-                ],
-                correct: { A: "mid", B: "worst", C: "best" },
-                explanation: "<strong>Best (C):</strong> Uses facts from doctors (strong evidence).<br><strong>Mid (A):</strong> Good reason, but misses the hard facts.<br><strong>Worst (B):</strong> Sounds like complaining, not persuading."
-            },
-            {
-                id: "q5",
-                type: "student",
-                question: "Based on the story, how do we know the dog was trained to help people?",
-                options: [
-                    { id: "A", text: "The dog was wearing a special red vest. He walked right next to his owner and stopped at the curb when cars were coming." },
-                    { id: "B", text: "We know the dog was trained to help people because he wore a vest that said 'Service Dog.' Also, instead of chasing the squirrel, he stayed calm and waited for his owner's command." },
-                    { id: "C", text: "We know the dog was trained because he was a good boy. He didn't bark at anyone and he sat down when he was told to." }
-                ],
-                correct: { A: "worst", B: "best", C: "mid" },
-                explanation: "<strong>Best (B):</strong> Uses clear text evidence (the vest, ignoring the squirrel).<br><strong>Mid (C):</strong> 'He was a good boy' is an opinion, not strong proof.<br><strong>Worst (A):</strong> No turnaround! Just jumps right into the details."
-            }
-        ];
+    <div id="celebration-page">
+        <h1 style="color: #28a745; font-size: 3em; margin: 0;">🎉 CONGRATULATIONS! 🎉</h1>
+        <p style="font-size: 1.5em;">You are now an expert at finding the best answer!</p>
+        
+        <div class="checklist">
+            <strong>Remember, a GREAT response always has:</strong>
+            <div class="check-item">✅ <strong>The Turnaround:</strong> Use words from the question.</div>
+            <div class="check-item">✅ <strong>The Answer:</strong> Directly answer what was asked.</div>
+            <div class="check-item">✅ <strong>The Evidence:</strong> Prove it with details or facts!</div>
+        </div>
 
-        // --- SAFE DATA HANDLING ---
-        function safeAttr(str) {
-            return str.replace(/"/g, "&quot;");
+        <button class="start-btn" onclick="location.reload()">Play Again 🔄</button>
+    </div>
+
+</div>
+
+<script>
+    // --- DATA ---
+    const activities = [
+        // Demos (Indices 0, 1)
+        {
+            id: "demo1",
+            type: "demo",
+            question: "Why is it important to brush your teeth?",
+            options: [
+                { id: "A", text: "It is important to brush your teeth to keep them clean. If you don't brush, your breath might smell bad and your teeth will look yellow." },
+                { id: "B", text: "You should brush your teeth because it removes plaque and prevents cavities. If you leave sugar on your teeth, it eats away at the enamel and causes holes." },
+                { id: "C", text: "Because you don't want cavities. Also, the dentist will get mad if you don't do it twice a day." }
+            ],
+            correct: { A: "mid", B: "best", C: "worst" },
+            explanation: "<strong>Best (B):</strong> Starts with a turnaround and uses science words (plaque, enamel).<br><strong>Mid (A):</strong> Good turnaround, but only talks about how teeth look.<br><strong>Worst (C):</strong> No turnaround! Starts with 'Because'."
+        },
+        {
+            id: "demo2",
+            type: "demo",
+            question: "In the story 'The Boy Who Cried Wolf,' why did the villagers stop coming to help the boy?",
+            options: [
+                { id: "A", text: "The villagers stopped coming to help the boy because they didn't believe him anymore. After he lied two times about the wolf, they thought he was tricking them again when the real wolf showed up." },
+                { id: "B", text: "They got tired of running up the hill. The boy was annoying them by screaming when there was no wolf, so they decided to stay in the village." },
+                { id: "C", text: "The villagers stopped coming to help the boy because he was a liar. He kept shouting 'Wolf!' just to see them run up the hill for no reason." }
+            ],
+            correct: { A: "best", B: "worst", C: "mid" },
+            explanation: "<strong>Best (A):</strong> Explains clearly that the villagers lost trust.<br><strong>Mid (C):</strong> It's true, but it focuses on the boy, not why the villagers stopped.<br><strong>Worst (B):</strong> Missing the turnaround and evidence is wrong."
+        },
+        // Students (Indices 2-6)
+        {
+            id: "q1",
+            type: "student",
+            question: "Why did the main character, Leo, refuse to cheat on the test?",
+            options: [
+                { id: "A", text: "Leo refused to cheat on the test because he knew it was dishonest. He remembered his dad saying that 'the truth is always better than an easy A,' so he chose to fail rather than lie." },
+                { id: "B", text: "He didn't want to get in trouble. He knew that if the teacher caught him, he would have to go to the principal's office and call his parents." },
+                { id: "C", text: "Leo refused to cheat on the test because he is a good person. He knew that cheating was against the school rules and he didn't want to do the wrong thing." }
+            ],
+            correct: { A: "best", B: "worst", C: "mid" },
+            explanation: "<strong>Best (A):</strong> Great turnaround and uses a specific quote (evidence) from his dad.<br><strong>Mid (C):</strong> Good turnaround, but the evidence is a little vague.<br><strong>Worst (B):</strong> No turnaround. It starts with 'He'."
+        },
+        {
+            id: "q2",
+            type: "student",
+            question: "How do polar bears stay warm in freezing temperatures?",
+            options: [
+                { id: "A", text: "Polar bears stay warm because they have thick fur and blubber. This protects them from the cold wind and ice." },
+                { id: "B", text: "Polar bears live in the Arctic where it is very cold. They have white fur that helps them hide in the snow while they hunt for seals." },
+                { id: "C", text: "Polar bears stay warm in freezing temperatures by using two layers of protection. They have a thick layer of fat called blubber to trap heat, and a greasy top coat of fur that keeps freezing water away from their skin." }
+            ],
+            correct: { A: "mid", B: "worst", C: "best" },
+            explanation: "<strong>Best (C):</strong> Explains exactly HOW the blubber and grease work.<br><strong>Mid (A):</strong> Good answer, but not as detailed as C.<br><strong>Worst (B):</strong> Doesn't answer the question! It talks about hunting, not staying warm."
+        },
+        {
+            id: "q3",
+            type: "student",
+            question: "Why was the Nile River important to ancient Egyptians?",
+            options: [
+                { id: "A", text: "The Nile River was important because it gave them water and food. Without the river, they could not have lived in the desert." },
+                { id: "B", text: "The Nile River was important to ancient Egyptians because it flooded every year, leaving behind rich soil called silt. This allowed them to grow crops like wheat and barley in the middle of a desert." },
+                { id: "C", text: "It was important because of the water. The river helped them travel and they could catch fish in it for dinner." }
+            ],
+            correct: { A: "mid", B: "best", C: "worst" },
+            explanation: "<strong>Best (B):</strong> Uses specific vocabulary like 'silt' and 'barley'.<br><strong>Mid (A):</strong> Correct, but very general.<br><strong>Worst (C):</strong> Starts with 'It' (No turnaround)."
+        },
+        {
+            id: "q4",
+            type: "student",
+            question: "Should schools have a longer recess?",
+            options: [
+                { id: "A", text: "Schools should have a longer recess because kids need a break. When students run around and get fresh air, they come back to class ready to focus, which helps them get better grades." },
+                { id: "B", text: "I think recess is fun and we should have more of it. We like to play tag and kickball, and 20 minutes is not enough time to finish a game." },
+                { id: "C", text: "Schools should have a longer recess because it is healthy. Doctors say that kids need 60 minutes of exercise a day, but right now we only get 20 minutes." }
+            ],
+            correct: { A: "mid", B: "worst", C: "best" },
+            explanation: "<strong>Best (C):</strong> Uses facts from doctors (strong evidence).<br><strong>Mid (A):</strong> Good reason, but misses the hard facts.<br><strong>Worst (B):</strong> Sounds like complaining, not persuading."
+        },
+        {
+            id: "q5",
+            type: "student",
+            question: "Based on the story, how do we know the dog was trained to help people?",
+            options: [
+                { id: "A", text: "The dog was wearing a special red vest. He walked right next to his owner and stopped at the curb when cars were coming." },
+                { id: "B", text: "We know the dog was trained to help people because he wore a vest that said 'Service Dog.' Also, instead of chasing the squirrel, he stayed calm and waited for his owner's command." },
+                { id: "C", text: "We know the dog was trained because he was a good boy. He didn't bark at anyone and he sat down when he was told to." }
+            ],
+            correct: { A: "worst", B: "best", C: "mid" },
+            explanation: "<strong>Best (B):</strong> Uses clear text evidence (the vest, ignoring the squirrel).<br><strong>Mid (C):</strong> 'He was a good boy' is an opinion, not strong proof.<br><strong>Worst (A):</strong> No turnaround! Just jumps right into the details."
+        }
+    ];
+
+    // --- STATE MANAGEMENT ---
+    let currentIndex = 0;
+
+    // --- DOM ELEMENTS ---
+    const landingPage = document.getElementById('landing-page');
+    const activityView = document.getElementById('activity-view');
+    const celebrationPage = document.getElementById('celebration-page');
+    const cardContent = document.getElementById('card-content');
+    const sectionBadge = document.getElementById('section-badge');
+    const qCounter = document.getElementById('q-counter');
+
+    // --- START APP ---
+    function startApp() {
+        landingPage.style.display = 'none';
+        activityView.style.display = 'flex';
+        renderCurrentActivity();
+        speak("Let's get started with Class Practice!");
+    }
+
+    // --- RENDER LOGIC ---
+    function renderCurrentActivity() {
+        const item = activities[currentIndex];
+        
+        // Update Headers
+        qCounter.innerText = currentIndex + 1;
+        if (item.type === 'demo') {
+            sectionBadge.innerText = "Part 1: Class Practice";
+            sectionBadge.style.backgroundColor = "#ffd700"; // Gold
+        } else {
+            sectionBadge.innerText = "Part 2: Your Turn";
+            sectionBadge.style.backgroundColor = "#28a745"; // Green
+            sectionBadge.style.color = "white";
         }
 
-        // --- TTS & HIGHLIGHTING ---
-        function cleanHighlights() {
-            document.querySelectorAll('.highlight-word').forEach(el => {
-                el.classList.remove('highlight-word');
-            });
-        }
+        const qId = `q-${item.id}`;
+        const labels = ["A", "B", "C"];
 
-        function speakText(elementId) {
-            window.speechSynthesis.cancel();
-            cleanHighlights();
-
-            const targetElement = document.getElementById(elementId);
-            const text = targetElement.getAttribute('data-text');
+        // Build HTML
+        let html = `
+            <div class="question-box">
+                <div id="${qId}" data-text="${safeAttr(item.question)}" style="flex-grow:1; margin-right:10px;">${item.question}</div>
+                <button class="speak-btn" onclick="speakText('${qId}')">🔊</button>
+            </div>
             
-            if (!text) return; 
+            <form id="form-current">
+        `;
 
-            // Highlight setup
-            const words = text.split(" ");
-            let charIndexMap = [];
-            let currentCharCount = 0;
-
-            const spanHTML = words.map((word, index) => {
-                charIndexMap.push({
-                    start: currentCharCount,
-                    end: currentCharCount + word.length,
-                    index: index
-                });
-                currentCharCount += word.length + 1;
-                return `<span id="${elementId}-w-${index}" class="word-span">${word}</span>`;
-            }).join(' ');
-
-            targetElement.innerHTML = spanHTML;
-
-            // Speech setup
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.rate = 0.9; 
-            
-            utterance.onboundary = (event) => {
-                if (event.name === 'word') {
-                    const spans = targetElement.querySelectorAll('.word-span');
-                    spans.forEach(s => s.classList.remove('highlight-word'));
-
-                    const charIndex = event.charIndex;
-                    const match = charIndexMap.find(m => charIndex >= m.start && charIndex < (m.end + 1)); 
-                    
-                    if (match) {
-                        const spanToHighlight = document.getElementById(`${elementId}-w-${match.index}`);
-                        if (spanToHighlight) {
-                            spanToHighlight.classList.add('highlight-word');
-                        }
-                    }
-                }
-            };
-
-            utterance.onend = () => {
-                cleanHighlights();
-                targetElement.innerText = text; // Restore text
-            };
-
-            window.speechSynthesis.speak(utterance);
-        }
-
-        // --- RENDER LOGIC ---
-        function startActivity() {
-            const landing = document.getElementById('landing-page');
-            const main = document.getElementById('main-activity');
-            landing.style.display = 'none';
-            main.style.display = 'block';
-            setTimeout(() => { main.style.opacity = 1; }, 50);
-            
-            const utterance = new SpeechSynthesisUtterance("Welcome to Who Answered It Best. Let's get started!");
-            window.speechSynthesis.speak(utterance);
-        }
-
-        function renderActivities() {
-            const demoContainer = document.getElementById('demo-container');
-            const studentContainer = document.getElementById('student-container');
-
-            activities.forEach((item) => {
-                const card = document.createElement('div');
-                card.className = 'activity-card';
-                
-                const qId = `text-${item.id}-q`;
-
-                let html = `
-                    <div class="question-box">
-                        <div id="${qId}" class="text-content" data-text="${safeAttr(item.question)}">${item.question}</div>
-                        <button class="speak-btn" onclick="speakText('${qId}')">🔊</button>
+        item.options.forEach((opt, idx) => {
+            const optId = `opt-${item.id}-${idx}`;
+            html += `
+                <div class="option-row">
+                    <div class="select-container">
+                        <select name="${opt.id}" required>
+                            <option value="" disabled selected>Rank...</option>
+                            <option value="best">Best</option>
+                            <option value="mid">Mid</option>
+                            <option value="worst">Worst</option>
+                        </select>
                     </div>
-                    <form id="form-${item.id}">
-                `;
+                    <div class="option-text-container">
+                        <button type="button" class="speak-btn" onclick="speakText('${optId}')">🔊</button>
+                        <span class="option-label">${labels[idx]}.</span>
+                        <div id="${optId}" class="option-text" data-text="${safeAttr(opt.text)}">${opt.text}</div>
+                    </div>
+                </div>
+            `;
+        });
 
-                // Add A, B, C Labels
-                const labels = ["A", "B", "C"];
+        html += `
+            </form>
+            <div class="actions-area">
+                <button class="submit-btn" id="submit-btn" onclick="checkAnswer()">Submit Answer</button>
+                <button class="next-btn" id="next-btn" onclick="nextActivity()">Next Question ➡</button>
+            </div>
+            <div id="feedback-box" class="feedback-box"></div>
+        `;
 
-                item.options.forEach((opt, index) => {
-                    const optId = `text-${item.id}-${opt.id}`;
-                    html += `
-                        <div class="option-row">
-                            <div class="select-container">
-                                <select name="${opt.id}" required>
-                                    <option value="" disabled selected>Rank...</option>
-                                    <option value="best">Best</option>
-                                    <option value="mid">Mid</option>
-                                    <option value="worst">Worst</option>
-                                </select>
-                            </div>
-                            <div class="option-text-container">
-                                <button type="button" class="speak-btn" onclick="speakText('${optId}')">🔊</button>
-                                <span class="option-label">${labels[index]}.</span>
-                                <div id="${optId}" class="option-text" data-text="${safeAttr(opt.text)}">${opt.text}</div>
-                            </div>
-                        </div>
-                    `;
-                });
+        cardContent.innerHTML = html;
+        // Animation pop
+        cardContent.animate([{ transform: 'scale(0.98)', opacity: 0.8 }, { transform: 'scale(1)', opacity: 1 }], { duration: 300 });
+    }
 
-                html += `
-                        <button type="button" class="submit-btn" onclick="checkAnswer('${item.id}')">Submit Answer</button>
-                    </form>
-                    <div id="feedback-${item.id}" class="feedback-box"></div>
-                `;
+    // --- CHECK ANSWER ---
+    function checkAnswer() {
+        stopSpeech();
+        const item = activities[currentIndex];
+        const form = document.getElementById('form-current');
+        const feedbackBox = document.getElementById('feedback-box');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
 
-                card.innerHTML = html;
+        const inputs = form.querySelectorAll('select');
+        let allSelected = true;
+        let usedRanks = [];
+        let isCorrect = true;
 
-                if (item.type === 'demo') {
-                    demoContainer.appendChild(card);
-                } else {
-                    studentContainer.appendChild(card);
-                }
-            });
-        }
+        inputs.forEach(input => {
+            if (!input.value) allSelected = false;
+            usedRanks.push(input.value);
+            if (input.value !== item.correct[input.name]) isCorrect = false;
+        });
 
-        function checkAnswer(id) {
-            window.speechSynthesis.cancel();
-            cleanHighlights();
+        if (!allSelected) { alert("Please rank ALL options first!"); return; }
+        if (new Set(usedRanks).size !== 3) { alert("Use Best, Mid, and Worst exactly once!"); return; }
 
-            const form = document.getElementById(`form-${id}`);
-            const feedbackBox = document.getElementById(`feedback-${id}`);
-            const activity = activities.find(a => a.id === id);
+        feedbackBox.style.display = 'block';
+        feedbackBox.className = 'feedback-box'; // Reset class
+
+        if (isCorrect) {
+            feedbackBox.classList.add('feedback-correct');
+            feedbackBox.innerHTML = `
+                <h3 style="margin-top:0;">✅ Correct!</h3>
+                <p>${item.explanation}</p>
+            `;
+            speak("Correct! Great job.");
             
-            const inputs = form.querySelectorAll('select');
-            let isCorrect = true;
-            let allSelected = true;
-            let usedRanks = [];
-
-            feedbackBox.className = "feedback-box";
-            feedbackBox.style.display = "none";
-
-            inputs.forEach(input => {
-                if (!input.value) allSelected = false;
-                usedRanks.push(input.value);
-                if (input.value !== activity.correct[input.name]) {
-                    isCorrect = false;
-                }
-            });
-
-            if (!allSelected) {
-                alert("Please rank ALL options (Best, Mid, and Worst) before submitting!");
-                return;
-            }
-
-            const uniqueRanks = new Set(usedRanks);
-            if (uniqueRanks.size !== 3) {
-                alert("You must use each rank (Best, Mid, Worst) exactly once!");
-                return;
-            }
-
-            feedbackBox.style.display = "block";
-            
-            if (isCorrect) {
-                feedbackBox.classList.add('feedback-correct');
-                feedbackBox.innerHTML = `
-                    <h3>✅ Correct! Great job!</h3>
-                    <span class="explanation-title">Why?</span>
-                    <p>${activity.explanation}</p>
-                `;
-                const utterance = new SpeechSynthesisUtterance("Correct! Great job!");
-                window.speechSynthesis.speak(utterance);
-            } else {
-                feedbackBox.classList.add('feedback-incorrect');
-                feedbackBox.innerHTML = `
-                    <h3>❌ Not quite right. Try again!</h3>
-                    <p>Look closely at the <strong>Turnarounds</strong> and the quality of the <strong>Evidence</strong>.</p>
-                `;
-                const utterance = new SpeechSynthesisUtterance("Not quite right. Try again!");
-                window.speechSynthesis.speak(utterance);
-            }
+            // Swap Buttons
+            submitBtn.style.display = 'none';
+            nextBtn.style.display = 'block';
+        } else {
+            feedbackBox.classList.add('feedback-incorrect');
+            feedbackBox.innerHTML = `<h3>❌ Not quite. Try again!</h3>`;
+            speak("Not quite. Try again.");
         }
+    }
 
-        renderActivities();
-    </script>
+    // --- NEXT ACTIVITY ---
+    function nextActivity() {
+        stopSpeech();
+        currentIndex++;
+        if (currentIndex < activities.length) {
+            renderCurrentActivity();
+        } else {
+            // End of Game
+            activityView.style.display = 'none';
+            celebrationPage.style.display = 'block';
+            speak("Congratulations! You are now an expert.");
+            triggerConfetti();
+        }
+    }
+
+    // --- HELPERS ---
+    function safeAttr(str) { return str.replace(/"/g, "&quot;"); }
+    
+    function stopSpeech() {
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.highlight-word').forEach(el => el.classList.remove('highlight-word'));
+    }
+
+    function speak(text) {
+        stopSpeech();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function speakText(elementId) {
+        stopSpeech();
+        const targetElement = document.getElementById(elementId);
+        const text = targetElement.getAttribute('data-text');
+        if (!text) return;
+
+        // Highlight setup
+        const words = text.split(" ");
+        let charIndexMap = [];
+        let currentCharCount = 0;
+
+        targetElement.innerHTML = words.map((word, index) => {
+            charIndexMap.push({ start: currentCharCount, end: currentCharCount + word.length, index: index });
+            currentCharCount += word.length + 1;
+            return `<span id="${elementId}-w-${index}" class="word-span">${word}</span>`;
+        }).join(' ');
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.9;
+        
+        utterance.onboundary = (event) => {
+            if (event.name === 'word') {
+                targetElement.querySelectorAll('.word-span').forEach(s => s.classList.remove('highlight-word'));
+                const match = charIndexMap.find(m => event.charIndex >= m.start && event.charIndex < (m.end + 1));
+                if (match) {
+                    const span = document.getElementById(`${elementId}-w-${match.index}`);
+                    if (span) span.classList.add('highlight-word');
+                }
+            }
+        };
+        
+        utterance.onend = () => { targetElement.innerText = text; }; // Clean up
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // Simple Confetti Effect (CSS/JS)
+    function triggerConfetti() {
+        const colors = ['#ffc107', '#28a745', '#007bff', '#dc3545'];
+        for (let i = 0; i < 100; i++) {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = -10 + 'px';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.transition = 'top 2s linear, transform 2s linear';
+            confetti.style.zIndex = 9999;
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+                confetti.style.top = '110vh';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+            }, 100);
+        }
+    }
+</script>
+
 </body>
 </html>
